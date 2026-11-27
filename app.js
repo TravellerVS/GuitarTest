@@ -9,7 +9,7 @@ const riffs = [
 ];
 const rounds = [...riffs, riffs[1], riffs[0], riffs[2], riffs[4], riffs[3]];
 const letters = ["A", "B", "C"];
-const defaultVolume = 80;
+const defaultVolume = 70;
 const choices = [...letters, "D", "E"];
 const testVersion = "processed-v2";
 const draftKey = "guitar-test-" + testVersion;
