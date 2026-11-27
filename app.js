@@ -10,7 +10,7 @@ const riffs = [
 const rounds = [...riffs, riffs[1], riffs[0], riffs[2], riffs[4], riffs[3]];
 const letters = ["A", "B", "C"];
 const defaultVolume = 70;
-const choices = [...letters, "D", "E"];
+const choices = [...letters, "A + B", "A + C", "B + C", "D", "E"];
 const testVersion = "processed-v2";
 const draftKey = "guitar-test-" + testVersion;
 const byId = id => document.getElementById(id);
@@ -21,6 +21,8 @@ const completeView = byId("complete-view");
 const progressLabel = byId("progress-label");
 const progressTrack = byId("progress-track");
 const voteForm = byId("vote-form");
+const voteOptions = Array.from(voteForm.elements.vote);
+const takeOptions = voteOptions.filter(option => letters.includes(option.value));
 const finishForm = byId("finish-form");
 const nextButton = byId("next");
 const previousButton = byId("back");
@@ -320,7 +322,8 @@ function showStage(stage, moveFocus = true) {
     nextButton.textContent = state.round === rounds.length - 1 ? "Continue" : "Next round";
 
     const answer = state.answers[state.round];
-    for (const input of voteForm.elements.vote) input.checked = input.value === answer?.choice;
+    const selected = answer?.choice?.split(" + ") ?? [];
+    for (const option of voteOptions) option.checked = selected.includes(option.value);
     otherText.value = answer?.other || "";
     otherField.hidden = answer?.choice !== "E";
     status(voteError);
@@ -349,7 +352,7 @@ function showStage(stage, moveFocus = true) {
 }
 
 function recordAnswer() {
-  const choice = voteForm.elements.vote.value;
+  const choice = voteOptions.filter(option => option.checked).map(option => option.value).join(" + ");
   state.answers[state.round] = choice ? { choice, other: choice === "E" ? otherText.value : "" } : null;
   otherField.hidden = choice !== "E";
   status(voteError);
@@ -357,7 +360,26 @@ function recordAnswer() {
 }
 
 voteForm.addEventListener("change", event => {
-  if (event.target.name === "vote") recordAnswer();
+  const selected = event.target;
+  if (!voteOptions.includes(selected)) return;
+
+  if (selected.checked) {
+    if (takeOptions.includes(selected)) {
+      if (takeOptions.every(option => option.checked)) {
+        selected.checked = false;
+        status(voteError, "Choose up to two takes.", true);
+        return;
+      }
+      for (const option of voteOptions) {
+        if (!takeOptions.includes(option)) option.checked = false;
+      }
+    } else {
+      for (const option of voteOptions) {
+        if (option !== selected) option.checked = false;
+      }
+    }
+  }
+  recordAnswer();
 });
 otherText.addEventListener("input", recordAnswer);
 retryClips.addEventListener("click", loadClips);
@@ -368,8 +390,8 @@ voteForm.addEventListener("submit", event => {
 
   const answer = state.answers[state.round];
   if (!answer) {
-    status(voteError, "Choose one answer to continue.", true);
-    voteForm.elements.vote[0].focus();
+    status(voteError, "Choose an answer to continue.", true);
+    voteOptions[0].focus();
     return;
   }
   if (answer.choice === "E" && !answer.other.trim()) {

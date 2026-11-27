@@ -1,6 +1,6 @@
 # Guitar Listening Test
 
-A static GitHub Pages questionnaire for ten blind A/B/C comparisons. Each of the five clean or distorted riffs appears twice, with the same takes under different letters on the repeat. Listeners enter their name after voting. The site is tested in Chrome at a phone-sized viewport.
+A static GitHub Pages questionnaire for ten blind A/B/C comparisons. Each of the five clean or distorted riffs appears twice, with the same takes under different letters on the repeat. Listeners can select one or two takes per round or choose a standalone response. They enter their name after voting. The site is tested in Chrome at a phone-sized viewport.
 
 ## Prepare the audio
 
@@ -20,4 +20,4 @@ In Google Forms, use a separate, single-section ballot receiver with required pa
 
 Set `formAction` in `config.js` to the form's responder URL with `/viewform` changed to `/formResponse`. Use the corresponding `entry.<number>` fields from the form's prefilled link and keep the rounds in order. Enter the GitHub release download base in `audioBase`. A release used by a published test should keep its audio/letter mapping.
 
-GitHub Pages publishes from the root of `main`; push changes there and check the Pages deployment. No Google Cloud or Apps Script setup is required. The browser submits to Google Forms and can report that answers were sent. View saved responses in the private Google Sheet. Retries keep the same submission ID. The private **Processed test responses** tab shows one ballot per ID and compares the votes for each riff. Matching tunings and two **All sound the same** answers count as matches. A pair with an **Other** answer is marked for review. **Website responses** contains the earlier test results.
+GitHub Pages publishes from the root of `main`; push changes there and check the Pages deployment. No Google Cloud or Apps Script setup is required. The browser submits to Google Forms and can report that answers were sent. View saved responses in the private Google Sheet. Retries keep the same submission ID. The private **Processed test responses** tab shows one ballot per ID. **Decoded responses** shows the actual tunings and compares the votes for each repeated riff. Matching tuning choices, including identical pairs of tunings, and two **All sound the same** answers count as matches. A pair with an **Other** answer is marked for review. **Website responses** contains the earlier test results.
