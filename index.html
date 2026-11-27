@@ -1,92 +1,110 @@
 <!doctype html>
-<html lang="en">
+<html lang="hr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare three clean or distorted guitar takes in each of ten blind listening rounds.">
+  <meta name="description" data-i18n-content="metaDescription" content="U svakom od deset krugova poslušaj tri snimke gitare i odaberi koje ti najbolje zvuče.">
   <meta name="theme-color" content="#181a1d">
-  <title>Guitar Listening Test</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <title data-i18n="siteTitle">Test slušanja gitare</title>
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="config.js?v=2" defer></script>
-  <script src="app.js?v=6" defer></script>
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <main class="shell">
     <header class="masthead">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <h1>Guitar Listening Test</h1>
+        <h1 data-i18n="siteTitle">Test slušanja gitare</h1>
       </div>
-      <p id="progress-label" class="progress-label">1 of 10</p>
+      <div class="language-switch" role="group" aria-label="Jezik ankete" data-i18n-label="languageSelector">
+        <button type="button" data-language="hr" lang="hr" aria-label="Hrvatski" aria-pressed="true">HR</button>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
     </header>
 
-    <div id="progress-track" class="progress-track" role="progressbar" aria-label="Listening round" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
-      <span class="is-current"></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
+    <section id="intro-view" aria-labelledby="intro-title">
+      <header class="panel-header">
+        <h2 id="intro-title" tabindex="-1" data-i18n="introTitle">Kako funkcionira test</h2>
+      </header>
+      <div class="intro-copy">
+        <p data-i18n="introOverview">Ovo je slijepi test u kojem uspoređuješ tri različita štima gitare. U svakom od 10 krugova poslušaj snimke A, B i C.</p>
+        <p data-i18n="introVoting">Odaberi jednu snimku ili dvije ako obje zvuče bolje od treće. Možeš odabrati i „Sve zvuči jednako” ili „Drugo” i dodati komentar.</p>
+        <p data-i18n="introRepeats">Pet rifova snimljenih s čistim ili distorziranim zvukom čut ćeš po dva puta. Redoslijed snimki se mijenja kako bismo vidjeli ostaju li tvoji odabiri isti.</p>
+      </div>
+      <button id="start-test" class="button primary intro-start" type="button" data-i18n="startTest">Započni test</button>
+    </section>
+
+    <div id="round-progress" class="round-progress" hidden>
+      <div id="progress-track" class="progress-track" role="progressbar" aria-label="Krug slušanja" data-i18n-label="listeningRound" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+        <span class="is-current"></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p id="progress-label" class="progress-label">1 od 10</p>
     </div>
 
-    <section id="round-view" aria-labelledby="round-title">
+    <section id="round-view" aria-labelledby="round-title" hidden>
       <header class="panel-header">
-        <p id="recording-type" class="recording-type">Processed</p>
-        <h2 id="round-title" tabindex="-1">Blink arpeggios</h2>
-        <p class="guidance">Pick one take, or two if both sound better than the third.</p>
+        <p id="recording-type" class="recording-type" data-i18n="recordingType">Obrađena gitara</p>
+        <h2 id="round-title" tabindex="-1">Blink – rastavljeni akordi</h2>
+        <p class="guidance" data-i18n="guidance">Odaberi jednu snimku ili dvije ako obje zvuče bolje od treće.</p>
       </header>
 
       <div class="deck">
-        <div id="players" class="players" aria-label="Audio takes"></div>
+        <div id="players" class="players" role="group" aria-label="Snimke" data-i18n-label="audioTakes"></div>
         <p id="clip-status" class="status" role="status" hidden></p>
-        <button id="retry-clips" class="button secondary retry-clips" type="button" hidden>Retry audio</button>
+        <button id="retry-clips" class="button secondary retry-clips" type="button" data-i18n="retryAudio" hidden>Pokušaj ponovno učitati snimke</button>
       </div>
 
       <form id="vote-form" novalidate>
         <fieldset class="ballot">
-          <legend>Which takes sound best to you?</legend>
+          <legend data-i18n="ballotPrompt">Koje ti snimke zvuče najbolje?</legend>
           <div class="choices">
             <label class="choice choice-short"><input type="checkbox" name="vote" value="A"><span>A</span></label>
             <label class="choice choice-short"><input type="checkbox" name="vote" value="B"><span>B</span></label>
             <label class="choice choice-short"><input type="checkbox" name="vote" value="C"><span>C</span></label>
-            <label class="choice choice-wide"><input type="checkbox" name="vote" value="D"><span class="choice-key">D</span><span>All sound the same</span></label>
-            <label class="choice choice-wide"><input type="checkbox" name="vote" value="E"><span class="choice-key">E</span><span>Other</span></label>
+            <label class="choice choice-wide"><input type="checkbox" name="vote" value="D"><span class="choice-key">D</span><span data-i18n="allSame">Sve zvuči jednako</span></label>
+            <label class="choice choice-wide"><input type="checkbox" name="vote" value="E"><span class="choice-key">E</span><span data-i18n="other">Drugo</span></label>
           </div>
           <div id="other-field" class="other-field" hidden>
-            <label for="other-text">What did you hear?</label>
-            <textarea id="other-text" rows="3" maxlength="1000" placeholder="Tell me what stood out"></textarea>
+            <label for="other-text" data-i18n="otherPrompt">Što čuješ?</label>
+            <textarea id="other-text" rows="3" maxlength="1000" placeholder="Opiši što ti se posebno ističe" data-i18n-placeholder="otherPlaceholder"></textarea>
           </div>
         </fieldset>
         <p id="vote-error" class="status error" role="alert" hidden></p>
-        <nav class="actions" aria-label="Questionnaire navigation">
-          <button id="back" class="button secondary" type="button" disabled>Back</button>
-          <button id="next" class="button primary" type="submit" disabled>Next round</button>
+        <nav class="actions" aria-label="Navigacija kroz anketu" data-i18n-label="questionnaireNavigation">
+          <button id="back" class="button secondary" type="button" data-i18n="back" disabled>Natrag</button>
+          <button id="next" class="button primary" type="submit" disabled>Sljedeći krug</button>
         </nav>
       </form>
     </section>
 
     <section id="finish-view" aria-labelledby="finish-title" hidden>
       <header class="panel-header">
-        <h2 id="finish-title" tabindex="-1">Ready to submit</h2>
-        <p class="guidance">Add your name and send your ten answers.</p>
+        <h2 id="finish-title" tabindex="-1" data-i18n="finishTitle">Sve spremno za slanje</h2>
+        <p class="guidance" data-i18n="finishGuidance">Upiši ime i pošalji svojih deset odgovora.</p>
       </header>
       <form id="finish-form" novalidate>
         <div class="name-field">
-          <label for="listener-name">Your name</label>
+          <label for="listener-name" data-i18n="nameLabel">Tvoje ime</label>
           <input id="listener-name" type="text" name="name" maxlength="100" autocomplete="name" required>
         </div>
         <p id="submit-status" class="status" role="status" hidden></p>
-        <nav class="actions" aria-label="Submission navigation">
-          <button id="finish-back" class="button secondary" type="button">Back to round 10</button>
-          <button id="send" class="button primary" type="submit">Submit answers</button>
+        <nav class="actions" aria-label="Navigacija za slanje" data-i18n-label="submissionNavigation">
+          <button id="finish-back" class="button secondary" type="button" data-i18n="finishBack">Natrag na 10. krug</button>
+          <button id="send" class="button primary" type="submit">Pošalji odgovore</button>
         </nav>
       </form>
     </section>
 
     <section id="complete-view" class="complete-view" aria-labelledby="complete-title" hidden>
-      <h2 id="complete-title" lang="hr" tabindex="-1">HVALA!!!</h2>
+      <h2 id="complete-title" tabindex="-1" data-i18n="thankYou">HVALA!!!</h2>
       <img class="complete-image" src="https://github.com/TravellerVS/GuitarTest/releases/download/site-media-v1/thank-you.png"
-        width="335" height="597" loading="lazy" lang="hr"
+        width="335" height="597" loading="lazy" data-i18n-alt="thankYouImageAlt"
         alt="Strip: Šefe, jel mi možete dati sutra slobodan dan? Ne. Dobro, uzet ću ga sam.">
     </section>
 
-    <noscript><p class="status error">Turn on JavaScript to play the recordings and submit your answers.</p></noscript>
+    <noscript><p class="status error" data-i18n="noScript">Uključi JavaScript za slušanje snimki i slanje odgovora.</p></noscript>
   </main>
 
   <template id="player-template">
@@ -99,7 +117,7 @@
       </div>
       <button class="replay-control" type="button" disabled><span aria-hidden="true">↺</span></button>
       <label class="volume-control">
-        <span>Volume</span>
+        <span data-i18n="volume">Glasnoća</span>
         <input class="volume" type="range" min="0" max="100" value="70" aria-valuetext="70%">
         <span class="volume-percent" aria-hidden="true">70%</span>
       </label>

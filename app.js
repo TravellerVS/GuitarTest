@@ -1,23 +1,146 @@
 "use strict";
 
-const riffs = [
-  "Blink arpeggios",
-  "Clean chords",
-  "Mastodon palm muting",
-  "Arctic Monkeys melody",
-  "Green Day power chords",
+const locales = {
+  hr: {
+    siteTitle: "Test slušanja gitare",
+    metaDescription: "Usporedi tri snimke gitare s čistim ili distorziranim zvukom u svakom od deset krugova slijepog testa slušanja.",
+    languageSelector: "Jezik",
+    introTitle: "Kako funkcionira test",
+    introOverview: "Ovo je slijepi test u kojem uspoređuješ tri različita štima gitare. U svakom od 10 krugova poslušaj snimke A, B i C.",
+    introVoting: "Odaberi jednu snimku ili dvije ako obje zvuče bolje od treće. Možeš odabrati i „Sve zvuči jednako” ili „Drugo” i dodati komentar.",
+    introRepeats: "Pet rifova snimljenih s čistim ili distorziranim zvukom čut ćeš po dva puta. Redoslijed snimki se mijenja kako bismo vidjeli ostaju li tvoji odabiri isti.",
+    startTest: "Započni test",
+    listeningRound: "Krug slušanja",
+    audioTakes: "Snimke gitare",
+    recordingType: "Obrađena gitara",
+    guidance: "Odaberi jednu snimku ili dvije ako obje zvuče bolje od treće.",
+    ballotPrompt: "Koje ti snimke zvuče najbolje?",
+    allSame: "Sve zvuči jednako",
+    other: "Drugo",
+    otherPrompt: "Kako ti zvuče snimke?",
+    otherPlaceholder: "Opiši što ti je privuklo pozornost",
+    questionnaireNavigation: "Kretanje kroz pitanja",
+    back: "Natrag",
+    nextRound: "Sljedeći krug",
+    continueRound: "Nastavi",
+    finishTitle: "Spremno za slanje",
+    finishGuidance: "Upiši svoje ime i pošalji svih deset odgovora.",
+    nameLabel: "Tvoje ime",
+    submissionNavigation: "Slanje odgovora",
+    finishBack: "Natrag na 10. krug",
+    submitAnswers: "Pošalji odgovore",
+    thankYou: "HVALA!!!",
+    thankYouImageAlt: "Strip. Šefe, jel mi možete dati sutra slobodan dan? Ne. Dobro, uzet ću ga sam.",
+    noScript: "Uključi JavaScript za slušanje snimki i slanje odgovora.",
+    volume: "Glasnoća",
+    retryAudio: "Ponovno učitaj snimke",
+    durationUnavailable: "Trajanje nije dostupno",
+    noAudio: "Snimke još nisu dostupne.",
+    formUnavailable: "Slanje odgovora još nije dostupno.",
+    retryHelp: "Pošalji odgovore još jednom.",
+    retrySubmission: "Pokušaj ponovno",
+    sendingButton: "Slanje…",
+    sendingMessage: "Šaljemo tvoje odgovore…",
+    sendError: "Slanje odgovora nije uspjelo. Provjeri vezu i pokušaj ponovno.",
+    upToTwo: "Možeš odabrati najviše dvije snimke.",
+    chooseAnswer: "Odaberi odgovor za nastavak.",
+    enterOther: "Upiši odgovor u tekstno polje.",
+    enterName: "Upiši svoje ime prije slanja odgovora.",
+    answerRound: "Odgovori na ovo pitanje prije slanja.",
+    blink: "Blink – rastavljeni akordi",
+    cleanChords: "Čisti akordi",
+    mastodon: "Mastodon – prigušivanje dlanom",
+    arcticMonkeys: "Arctic Monkeys – melodija",
+    greenDay: "Green Day – power akordi",
+    progress: (current, total) => `${current} od ${total}`,
+    durationText: (current, total) => `${current} od ${total}`,
+    playTake: letter => `Pusti snimku ${letter}`,
+    pauseTake: letter => `Pauziraj snimku ${letter}`,
+    replayTake: letter => `Pusti snimku ${letter} ispočetka`,
+    seekTake: letter => `Položaj reprodukcije snimke ${letter}`,
+    volumeForTake: letter => `Glasnoća snimke ${letter}`,
+    playError: letter => `Snimka ${letter} ne može se reproducirati. Ponovno učitaj snimke.`,
+  },
+  en: {
+    siteTitle: "Guitar Listening Test",
+    metaDescription: "Compare three clean or distorted guitar takes in each of ten blind listening rounds.",
+    languageSelector: "Language",
+    introTitle: "How it works",
+    introOverview: "This is a blind test of three guitar tunings. In each of the ten rounds, listen to takes A, B, and C.",
+    introVoting: "Pick one favorite, or two if both sound better than the third. You can also choose “All sound the same” or choose “Other” and leave a comment.",
+    introRepeats: "You’ll hear five clean or distorted riffs twice. The takes are rearranged on the repeat so we can see whether your preferences stay consistent.",
+    startTest: "Start test",
+    listeningRound: "Listening round",
+    audioTakes: "Audio takes",
+    recordingType: "Processed",
+    guidance: "Pick one take, or two if both sound better than the third.",
+    ballotPrompt: "Which takes sound best to you?",
+    allSame: "All sound the same",
+    other: "Other",
+    otherPrompt: "What did you hear?",
+    otherPlaceholder: "Tell me what stood out",
+    questionnaireNavigation: "Questionnaire navigation",
+    back: "Back",
+    nextRound: "Next round",
+    continueRound: "Continue",
+    finishTitle: "Ready to submit",
+    finishGuidance: "Add your name and send your ten answers.",
+    nameLabel: "Your name",
+    submissionNavigation: "Submission navigation",
+    finishBack: "Back to round 10",
+    submitAnswers: "Submit answers",
+    thankYou: "THANK YOU!!!",
+    thankYouImageAlt: "Comic. Boss, can I have tomorrow off? No. Okay, I’ll take it myself.",
+    noScript: "Turn on JavaScript to play the recordings and submit your answers.",
+    volume: "Volume",
+    retryAudio: "Retry audio",
+    durationUnavailable: "Duration unavailable",
+    noAudio: "The recordings are not available yet.",
+    formUnavailable: "Submission is not available yet.",
+    retryHelp: "Send your answers again to retry the submission.",
+    retrySubmission: "Retry submission",
+    sendingButton: "Sending…",
+    sendingMessage: "Sending your answers…",
+    sendError: "The answers could not be sent. Check your connection and retry.",
+    upToTwo: "Choose up to two takes.",
+    chooseAnswer: "Choose an answer to continue.",
+    enterOther: "Enter your answer in the text box.",
+    enterName: "Enter your name to submit your answers.",
+    answerRound: "Answer this round before submitting.",
+    blink: "Blink arpeggios",
+    cleanChords: "Clean chords",
+    mastodon: "Mastodon palm muting",
+    arcticMonkeys: "Arctic Monkeys melody",
+    greenDay: "Green Day power chords",
+    progress: (current, total) => `${current} of ${total}`,
+    durationText: (current, total) => `${current} of ${total}`,
+    playTake: letter => `Play take ${letter}`,
+    pauseTake: letter => `Pause take ${letter}`,
+    replayTake: letter => `Replay take ${letter} from start`,
+    seekTake: letter => `Seek take ${letter}`,
+    volumeForTake: letter => `Volume for take ${letter}`,
+    playError: letter => `Take ${letter} could not play. Retry audio to reload the recordings.`,
+  },
+};
+
+const rounds = [
+  "blink", "cleanChords", "mastodon", "arcticMonkeys", "greenDay",
+  "cleanChords", "blink", "mastodon", "greenDay", "arcticMonkeys",
 ];
-const rounds = [...riffs, riffs[1], riffs[0], riffs[2], riffs[4], riffs[3]];
 const letters = ["A", "B", "C"];
 const defaultVolume = 70;
 const choices = [...letters, "A + B", "A + C", "B + C", "D", "E"];
 const testVersion = "processed-v2";
 const draftKey = "guitar-test-" + testVersion;
+const languageKey = "guitar-test-language";
 const byId = id => document.getElementById(id);
 
+const introView = byId("intro-view");
+const startButton = byId("start-test");
 const roundView = byId("round-view");
 const finishView = byId("finish-view");
 const completeView = byId("complete-view");
+const roundProgress = byId("round-progress");
 const progressLabel = byId("progress-label");
 const progressTrack = byId("progress-track");
 const voteForm = byId("vote-form");
@@ -36,6 +159,10 @@ const voteError = byId("vote-error");
 const submitStatus = byId("submit-status");
 const retryClips = byId("retry-clips");
 
+const languageButtons = document.querySelectorAll("[data-language]");
+const statusMessages = new Map();
+let language = readLanguage();
+
 const state = readDraft();
 const players = letters.map(createPlayer);
 const config = window.GUITAR_TEST_CONFIG || {};
@@ -43,9 +170,53 @@ const audioBase = readAudioBase(config.audioBase);
 const form = readForm(config);
 let sending = false;
 
+function readLanguage() {
+  try {
+    if (localStorage.getItem(languageKey) === "en") return "en";
+  } catch {
+    // Croatian is also the default when storage is unavailable.
+  }
+  return "hr";
+}
+
+function translate(key, ...args) {
+  const message = locales[language][key];
+  return typeof message === "function" ? message(...args) : message;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = translate("siteTitle");
+
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = translate(element.dataset.i18n);
+  }
+  for (const [source, target] of [
+    ["data-i18n-label", "aria-label"],
+    ["data-i18n-placeholder", "placeholder"],
+    ["data-i18n-alt", "alt"],
+    ["data-i18n-content", "content"],
+  ]) {
+    for (const element of document.querySelectorAll(`[${source}]`)) {
+      element.setAttribute(target, translate(element.getAttribute(source)));
+    }
+  }
+  for (const button of languageButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  }
+
+  updateProgress();
+  updateRoundText();
+  updateSubmitButtonText();
+  for (const player of players) player.updateCopy();
+  for (const [element, { key, args }] of statusMessages) {
+    element.textContent = translate(key, ...args);
+  }
+}
+
 function readDraft() {
   const empty = {
-    stage: "round",
+    stage: "intro",
     round: 0,
     answers: Array(rounds.length).fill(null),
     name: "",
@@ -57,7 +228,7 @@ function readDraft() {
     if (saved?.stage === "complete") return { ...empty, stage: "complete" };
     if (
       saved &&
-      ["round", "finish"].includes(saved.stage) &&
+      ["intro", "round", "finish"].includes(saved.stage) &&
       Number.isInteger(saved.round) &&
       rounds[saved.round] &&
       saved.answers?.length === rounds.length &&
@@ -131,10 +302,12 @@ async function sendBallot(ballot) {
   if (response.type !== "opaque" && !response.ok) throw new Error("Submission failed.");
 }
 
-function status(element, message = "", error = false) {
+function status(element, key = "", error = false, ...args) {
+  if (key) statusMessages.set(element, { key, args });
+  else statusMessages.delete(element);
   element.classList.toggle("error", error);
-  element.textContent = message;
-  element.hidden = !message;
+  element.textContent = key ? translate(key, ...args) : "";
+  element.hidden = !key;
 }
 
 function formatTime(seconds) {
@@ -152,19 +325,15 @@ function createPlayer(letter) {
   const volume = row.querySelector(".volume");
   const volumePercent = row.querySelector(".volume-percent");
   const volumeByRound = new Map();
-  const player = { letter, row, audio, play, replay, seek, time, restoreVolume, url: null };
+  const player = { letter, row, audio, play, replay, seek, time, restoreVolume, updateCopy, url: null };
 
   row.querySelector(".take-letter").textContent = letter;
-  play.setAttribute("aria-label", "Play take " + letter);
-  replay.setAttribute("aria-label", "Replay take " + letter + " from start");
-  seek.setAttribute("aria-label", "Seek take " + letter);
-  volume?.setAttribute("aria-label", "Volume for take " + letter);
   byId("players").append(row);
 
   function updatePlayButton() {
     const playing = !audio.paused && !audio.ended;
     row.classList.toggle("is-playing", playing);
-    play.setAttribute("aria-label", (playing ? "Pause" : "Play") + " take " + letter);
+    play.setAttribute("aria-label", translate(playing ? "pauseTake" : "playTake", letter));
   }
 
   function updatePosition() {
@@ -172,7 +341,7 @@ function createPlayer(letter) {
     if (!player.url || !Number.isFinite(duration) || duration <= 0) {
       seek.value = "0";
       seek.disabled = true;
-      seek.setAttribute("aria-valuetext", "Duration unavailable");
+      seek.setAttribute("aria-valuetext", translate("durationUnavailable"));
       seek.style.setProperty("--played", "0%");
       time.textContent = "–:––";
       return;
@@ -182,8 +351,16 @@ function createPlayer(letter) {
     seek.max = duration;
     seek.value = audio.currentTime;
     seek.style.setProperty("--played", ((audio.currentTime / duration) * 100) + "%");
-    seek.setAttribute("aria-valuetext", formatTime(audio.currentTime) + " of " + formatTime(duration));
+    seek.setAttribute("aria-valuetext", translate("durationText", formatTime(audio.currentTime), formatTime(duration)));
     time.textContent = formatTime(audio.currentTime || duration);
+  }
+
+  function updateCopy() {
+    replay.setAttribute("aria-label", translate("replayTake", letter));
+    seek.setAttribute("aria-label", translate("seekTake", letter));
+    volume?.setAttribute("aria-label", translate("volumeForTake", letter));
+    updatePlayButton();
+    updatePosition();
   }
 
   function setVolume(percent) {
@@ -235,7 +412,7 @@ function createPlayer(letter) {
 }
 
 function playbackError(player) {
-  status(clipStatus, "Take " + player.letter + " could not play. Retry audio to reload the recordings.", true);
+  status(clipStatus, "playError", true, player.letter);
   retryClips.hidden = false;
   nextButton.disabled = true;
 }
@@ -263,7 +440,7 @@ function releaseAudio() {
     seek.style.setProperty("--played", "0%");
     time.textContent = "–:––";
     row.classList.remove("is-playing");
-    play.setAttribute("aria-label", "Play take " + player.letter);
+    play.setAttribute("aria-label", translate("playTake", player.letter));
 
     audio.pause();
     if (url) {
@@ -279,7 +456,7 @@ function loadClips() {
   retryClips.hidden = true;
 
   if (!audioBase) {
-    status(clipStatus, "The recordings are not available yet.", true);
+    status(clipStatus, "noAudio", true);
     return;
   }
 
@@ -297,9 +474,11 @@ function loadClips() {
 
 function updateProgress() {
   const round = state.stage === "round" ? state.round + 1 : rounds.length;
-  progressLabel.textContent = round + " of " + rounds.length;
-  progressLabel.hidden = state.stage === "complete";
-  progressTrack.hidden = state.stage === "complete";
+  const hidden = state.stage === "intro" || state.stage === "complete";
+  progressLabel.textContent = translate("progress", round, rounds.length);
+  progressLabel.hidden = hidden;
+  progressTrack.hidden = hidden;
+  roundProgress?.toggleAttribute("hidden", hidden);
   progressTrack.setAttribute("aria-valuenow", round);
   for (const [index, marker] of [...progressTrack.children].entries()) {
     marker.classList.toggle("is-past", index + 1 < round || state.stage === "finish");
@@ -307,19 +486,33 @@ function updateProgress() {
   }
 }
 
+function updateRoundText() {
+  byId("round-title").textContent = translate(rounds[state.round]);
+  nextButton.textContent = translate(state.round === rounds.length - 1 ? "continueRound" : "nextRound");
+}
+
+function updateSubmitButtonText() {
+  const key = sending ? "sendingButton" : state.pending ? "retrySubmission" : "submitAnswers";
+  sendButton.textContent = translate(key);
+}
+
 function showStage(stage, moveFocus = true) {
+  if (stage === "intro" && !introView) stage = "round";
   state.stage = stage;
+  introView?.toggleAttribute("hidden", stage !== "intro");
   roundView.hidden = stage !== "round";
   finishView.hidden = stage !== "finish";
   completeView.hidden = stage !== "complete";
   updateProgress();
 
   let heading;
-  if (stage === "round") {
+  if (stage === "intro") {
+    releaseAudio();
+    heading = byId("intro-title");
+  } else if (stage === "round") {
     heading = byId("round-title");
-    heading.textContent = rounds[state.round];
-    previousButton.disabled = state.round === 0;
-    nextButton.textContent = state.round === rounds.length - 1 ? "Continue" : "Next round";
+    updateRoundText();
+    previousButton.disabled = state.round === 0 && !introView;
 
     const answer = state.answers[state.round];
     const selected = answer?.choice?.split(" + ") ?? [];
@@ -336,9 +529,9 @@ function showStage(stage, moveFocus = true) {
       listenerName.readOnly = Boolean(state.pending);
       finishBack.disabled = Boolean(state.pending);
       sendButton.disabled = !form;
-      sendButton.textContent = state.pending ? "Retry submission" : "Submit answers";
-      if (!form) status(submitStatus, "Submission is not available yet.", true);
-      else status(submitStatus, state.pending ? "Send your answers again to retry the submission." : "");
+      updateSubmitButtonText();
+      if (!form) status(submitStatus, "formUnavailable", true);
+      else status(submitStatus, state.pending ? "retryHelp" : "");
     } else {
       heading = byId("complete-title");
     }
@@ -367,7 +560,7 @@ voteForm.addEventListener("change", event => {
     if (takeOptions.includes(selected)) {
       if (takeOptions.every(option => option.checked)) {
         selected.checked = false;
-        status(voteError, "Choose up to two takes.", true);
+        status(voteError, "upToTwo", true);
         return;
       }
       for (const option of voteOptions) {
@@ -390,12 +583,12 @@ voteForm.addEventListener("submit", event => {
 
   const answer = state.answers[state.round];
   if (!answer) {
-    status(voteError, "Choose an answer to continue.", true);
+    status(voteError, "chooseAnswer", true);
     voteOptions[0].focus();
     return;
   }
   if (answer.choice === "E" && !answer.other.trim()) {
-    status(voteError, "Enter your answer in the text box.", true);
+    status(voteError, "enterOther", true);
     otherText.focus();
     return;
   }
@@ -412,8 +605,12 @@ previousButton.addEventListener("click", () => {
   if (state.round > 0) {
     state.round--;
     showStage("round");
+  } else if (introView) {
+    showStage("intro");
   }
 });
+
+startButton?.addEventListener("click", () => showStage("round"));
 
 finishBack.addEventListener("click", () => {
   if (!state.pending) showStage("round");
@@ -432,7 +629,7 @@ finishForm.addEventListener("submit", async event => {
   if (!state.pending) {
     const name = listenerName.value.trim();
     if (!name) {
-      status(submitStatus, "Enter your name to submit your answers.", true);
+      status(submitStatus, "enterName", true);
       listenerName.focus();
       return;
     }
@@ -443,7 +640,7 @@ finishForm.addEventListener("submit", async event => {
     if (incomplete !== -1) {
       state.round = incomplete;
       showStage("round");
-      status(voteError, "Answer this round before submitting.", true);
+      status(voteError, "answerRound", true);
       return;
     }
 
@@ -462,19 +659,32 @@ finishForm.addEventListener("submit", async event => {
   listenerName.readOnly = true;
   finishBack.disabled = true;
   sendButton.disabled = true;
-  sendButton.textContent = "Sending…";
-  status(submitStatus, "Sending your answers…");
+  updateSubmitButtonText();
+  status(submitStatus, "sendingMessage");
 
   try {
     await sendBallot(state.pending);
     showStage("complete");
   } catch {
-    status(submitStatus, "The answers could not be sent. Check your connection and retry.", true);
-    sendButton.textContent = "Retry submission";
+    status(submitStatus, "sendError", true);
     sendButton.disabled = false;
   } finally {
     sending = false;
+    updateSubmitButtonText();
   }
 });
 
+for (const button of languageButtons) {
+  button.addEventListener("click", () => {
+    language = button.dataset.language;
+    try {
+      localStorage.setItem(languageKey, language);
+    } catch {
+      // The language choice still works for the current visit.
+    }
+    applyLanguage();
+  });
+}
+
 showStage(state.stage, false);
+applyLanguage();

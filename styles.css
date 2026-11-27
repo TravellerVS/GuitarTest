@@ -51,12 +51,16 @@ button,
   gap: 12px;
 }
 
-.brand { gap: 9px; }
+.brand {
+  min-width: 0;
+  gap: 9px;
+}
 
 .brand h1 {
   margin: 0;
   font-weight: 650;
   font-size: clamp(1rem, 4vw, 1.13rem);
+  line-height: 1.15;
   letter-spacing: -.025em;
 }
 
@@ -81,6 +85,41 @@ button,
 .brand-mark i:nth-child(3) { height: 21px; }
 .brand-mark i:nth-child(4) { height: 14px; }
 
+.language-switch {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.language-switch button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.language-switch button:hover { border-color: #8d959f; }
+.language-switch button[aria-pressed="true"] { background: var(--accent); color: var(--dark-ink); }
+
+.round-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 .progress-label,
 .recording-type,
 .take-letter,
@@ -101,7 +140,6 @@ button,
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 4px;
-  margin-top: 15px;
 }
 
 .progress-track span {
@@ -133,6 +171,17 @@ h2 {
   margin: 9px 0 0;
   line-height: 1.4;
 }
+
+.intro-copy {
+  display: grid;
+  gap: 12px;
+  max-width: 58ch;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.intro-copy p { margin: 0; }
+.intro-start { margin-top: 22px; }
 
 .deck {
   background: var(--panel);
