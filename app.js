@@ -11,6 +11,7 @@ const rounds = ["Processed", "Direct"].flatMap(recordingType =>
   riffs.map(riff => ({ riff, recordingType }))
 );
 const letters = ["A", "B", "C"];
+const defaultVolume = 80;
 const choices = [...letters, "D", "E"];
 const draftKey = "guitar-test-draft-v1";
 const byId = id => document.getElementById(id);
@@ -150,7 +151,8 @@ function createPlayer(letter) {
   const time = row.querySelector(".time");
   const volume = row.querySelector(".volume");
   const volumePercent = row.querySelector(".volume-percent");
-  const player = { letter, row, audio, play, replay, seek, time, url: null };
+  const volumeByRound = new Map();
+  const player = { letter, row, audio, play, replay, seek, time, restoreVolume, url: null };
 
   row.querySelector(".take-letter").textContent = letter;
   play.setAttribute("aria-label", "Play take " + letter);
@@ -184,6 +186,20 @@ function createPlayer(letter) {
     time.textContent = formatTime(audio.currentTime || duration);
   }
 
+  function setVolume(percent) {
+    audio.volume = percent / 100;
+    if (volume) {
+      const label = percent + "%";
+      volume.value = percent;
+      volumePercent.textContent = label;
+      volume.setAttribute("aria-valuetext", label);
+    }
+  }
+
+  function restoreVolume() {
+    setVolume(volumeByRound.get(state.round) ?? defaultVolume);
+  }
+
   play.addEventListener("click", () => {
     if (!audio.paused && !audio.ended) {
       audio.pause();
@@ -198,9 +214,8 @@ function createPlayer(letter) {
   });
   volume?.addEventListener("input", () => {
     const percent = volume.valueAsNumber;
-    audio.volume = percent / 100;
-    volumePercent.textContent = percent + "%";
-    volume.setAttribute("aria-valuetext", volumePercent.textContent);
+    volumeByRound.set(state.round, percent);
+    setVolume(percent);
   });
   audio.addEventListener("play", updatePlayButton);
   audio.addEventListener("pause", updatePlayButton);
@@ -271,6 +286,7 @@ function loadClips() {
   const round = String(state.round + 1).padStart(2, "0");
   for (const player of players) {
     player.url = new URL("round-" + round + "-" + player.letter + ".mp3", audioBase).href;
+    player.restoreVolume();
     player.audio.src = player.url;
     player.play.disabled = false;
     player.replay.disabled = false;
