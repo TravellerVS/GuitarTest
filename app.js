@@ -21,6 +21,7 @@ const completeView = byId("complete-view");
 const progressLabel = byId("progress-label");
 const progressTrack = byId("progress-track");
 const voteForm = byId("vote-form");
+const voteQuestion = voteForm.querySelector("legend");
 const finishForm = byId("finish-form");
 const nextButton = byId("next");
 const previousButton = byId("back");
@@ -294,6 +295,9 @@ function showStage(stage, moveFocus = true) {
     const { riff, recordingType } = rounds[state.round];
     heading.textContent = riff;
     byId("recording-type").textContent = recordingType;
+    voteQuestion.textContent = recordingType === "Direct"
+      ? "Which direct recording sounds best to you?"
+      : "Which take sounds best to you?";
     previousButton.disabled = state.round === 0;
     nextButton.textContent = state.round === rounds.length - 1 ? "Continue" : "Next round";
 
