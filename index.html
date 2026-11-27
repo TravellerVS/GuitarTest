@@ -6,9 +6,9 @@
   <meta name="description" content="Compare three guitar takes in each of ten blind listening rounds.">
   <meta name="theme-color" content="#181a1d">
   <title>Guitar Listening Test</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -97,6 +97,11 @@
         <span class="time" aria-hidden="true">–:––</span>
       </div>
       <button class="replay-control" type="button" disabled><span aria-hidden="true">↺</span></button>
+      <label class="volume-control">
+        <span>Volume</span>
+        <input class="volume" type="range" min="0" max="100" value="100" aria-valuetext="100%">
+        <span class="volume-percent" aria-hidden="true">100%</span>
+      </label>
       <audio preload="metadata"></audio>
     </div>
   </template>

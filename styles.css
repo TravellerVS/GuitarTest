@@ -26,7 +26,8 @@ textarea { font: inherit; }
 
 button,
 .choice,
-.seek { touch-action: manipulation; }
+.seek,
+.volume { touch-action: manipulation; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -83,7 +84,8 @@ button,
 .progress-label,
 .recording-type,
 .take-letter,
-.time {
+.time,
+.volume-percent {
   font-family: ui-monospace, "SF Mono", Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
@@ -143,8 +145,8 @@ h2 {
   align-items: center;
   display: grid;
   grid-template-columns: 23px 44px minmax(0, 1fr) 44px;
-  gap: 8px;
-  min-height: 60px;
+  column-gap: 8px;
+  padding-block: 6px 4px;
 }
 
 .player + .player { border-top: 1px solid var(--line); }
@@ -246,6 +248,30 @@ h2 {
   color: var(--muted);
   font-size: .75rem;
   flex: 0 0 36px;
+  text-align: right;
+}
+
+.volume-control {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.volume {
+  accent-color: var(--accent);
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.volume-percent {
+  font-size: .75rem;
   text-align: right;
 }
 
@@ -380,7 +406,7 @@ button:disabled, .seek:disabled { cursor: default; opacity: .46; }
   .shell { padding-top: 44px; }
   .panel-header { margin-block: 32px 21px; }
   .deck { padding-inline: 16px; }
-  .player { grid-template-columns: 30px 44px minmax(0, 1fr) 44px; gap: 13px; min-height: 65px; }
+  .player { grid-template-columns: 30px 44px minmax(0, 1fr) 44px; column-gap: 13px; }
   .position { gap: 13px; }
   .choice { padding-inline: 13px; }
 }

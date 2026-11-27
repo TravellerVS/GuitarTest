@@ -148,12 +148,15 @@ function createPlayer(letter) {
   const replay = row.querySelector(".replay-control");
   const seek = row.querySelector(".seek");
   const time = row.querySelector(".time");
+  const volume = row.querySelector(".volume");
+  const volumePercent = row.querySelector(".volume-percent");
   const player = { letter, row, audio, play, replay, seek, time, url: null };
 
   row.querySelector(".take-letter").textContent = letter;
   play.setAttribute("aria-label", "Play take " + letter);
   replay.setAttribute("aria-label", "Replay take " + letter + " from start");
   seek.setAttribute("aria-label", "Seek take " + letter);
+  volume?.setAttribute("aria-label", "Volume for take " + letter);
   byId("players").append(row);
 
   function updatePlayButton() {
@@ -192,6 +195,12 @@ function createPlayer(letter) {
   seek.addEventListener("input", () => {
     audio.currentTime = Number(seek.value);
     updatePosition();
+  });
+  volume?.addEventListener("input", () => {
+    const percent = volume.valueAsNumber;
+    audio.volume = percent / 100;
+    volumePercent.textContent = percent + "%";
+    volume.setAttribute("aria-valuetext", volumePercent.textContent);
   });
   audio.addEventListener("play", updatePlayButton);
   audio.addEventListener("pause", updatePlayButton);
