@@ -2,18 +2,17 @@
 
 const riffs = [
   "Blink arpeggios",
-  "Open chords",
+  "Clean chords",
   "Mastodon palm muting",
   "Arctic Monkeys melody",
   "Green Day power chords",
 ];
-const rounds = ["Processed", "Direct"].flatMap(recordingType =>
-  riffs.map(riff => ({ riff, recordingType }))
-);
+const rounds = [...riffs, riffs[1], riffs[0], riffs[2], riffs[4], riffs[3]];
 const letters = ["A", "B", "C"];
 const defaultVolume = 80;
 const choices = [...letters, "D", "E"];
-const draftKey = "guitar-test-draft-v1";
+const testVersion = "processed-v2";
+const draftKey = "guitar-test-" + testVersion;
 const byId = id => document.getElementById(id);
 
 const roundView = byId("round-view");
@@ -22,7 +21,6 @@ const completeView = byId("complete-view");
 const progressLabel = byId("progress-label");
 const progressTrack = byId("progress-track");
 const voteForm = byId("vote-form");
-const voteQuestion = voteForm.querySelector("legend");
 const finishForm = byId("finish-form");
 const nextButton = byId("next");
 const previousButton = byId("back");
@@ -317,12 +315,7 @@ function showStage(stage, moveFocus = true) {
   let heading;
   if (stage === "round") {
     heading = byId("round-title");
-    const { riff, recordingType } = rounds[state.round];
-    heading.textContent = riff;
-    byId("recording-type").textContent = recordingType;
-    voteQuestion.textContent = recordingType === "Direct"
-      ? "Which direct recording sounds best to you?"
-      : "Which take sounds best to you?";
+    heading.textContent = rounds[state.round];
     previousButton.disabled = state.round === 0;
     nextButton.textContent = state.round === rounds.length - 1 ? "Continue" : "Next round";
 
@@ -433,7 +426,7 @@ finishForm.addEventListener("submit", async event => {
     }
 
     state.pending = {
-      submissionId: crypto.randomUUID(),
+      submissionId: testVersion + ":" + crypto.randomUUID(),
       name,
       answers: state.answers.map(answer => ({
         choice: answer.choice,
