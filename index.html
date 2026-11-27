@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare three guitar takes in each of ten blind listening rounds.">
+  <meta name="theme-color" content="#181a1d">
+  <title>Guitar Listening Test</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <h1>Guitar Listening Test</h1>
+      </div>
+      <p id="progress-label" class="progress-label">1 of 10</p>
+    </header>
+
+    <div id="progress-track" class="progress-track" role="progressbar" aria-label="Listening round" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+      <span class="is-current"></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <section id="round-view" aria-labelledby="round-title">
+      <header class="panel-header">
+        <p id="recording-type" class="recording-type">Processed</p>
+        <h2 id="round-title" tabindex="-1">Blink arpeggios</h2>
+        <p class="guidance">Listen to each take, then pick the one you prefer.</p>
+      </header>
+
+      <div class="deck">
+        <div id="players" class="players" aria-label="Audio takes"></div>
+        <p id="clip-status" class="status" role="status" hidden></p>
+        <button id="retry-clips" class="button secondary retry-clips" type="button" hidden>Retry audio</button>
+      </div>
+
+      <form id="vote-form" novalidate>
+        <fieldset class="ballot">
+          <legend>Which take sounds best to you?</legend>
+          <div class="choices">
+            <label class="choice choice-short"><input type="radio" name="vote" value="A"><span>A</span></label>
+            <label class="choice choice-short"><input type="radio" name="vote" value="B"><span>B</span></label>
+            <label class="choice choice-short"><input type="radio" name="vote" value="C"><span>C</span></label>
+            <label class="choice choice-wide"><input type="radio" name="vote" value="D"><span class="choice-key">D</span><span>All sound the same</span></label>
+            <label class="choice choice-wide"><input type="radio" name="vote" value="E"><span class="choice-key">E</span><span>Other</span></label>
+          </div>
+          <div id="other-field" class="other-field" hidden>
+            <label for="other-text">What did you hear?</label>
+            <textarea id="other-text" rows="3" maxlength="1000" placeholder="Tell me what stood out"></textarea>
+          </div>
+        </fieldset>
+        <p id="vote-error" class="status error" role="alert" hidden></p>
+        <nav class="actions" aria-label="Questionnaire navigation">
+          <button id="back" class="button secondary" type="button" disabled>Back</button>
+          <button id="next" class="button primary" type="submit" disabled>Next round</button>
+        </nav>
+      </form>
+    </section>
+
+    <section id="finish-view" aria-labelledby="finish-title" hidden>
+      <header class="panel-header">
+        <h2 id="finish-title" tabindex="-1">Ready to submit</h2>
+        <p class="guidance">Add your name and send your ten answers.</p>
+      </header>
+      <form id="finish-form" novalidate>
+        <div class="name-field">
+          <label for="listener-name">Your name</label>
+          <input id="listener-name" type="text" name="name" maxlength="100" autocomplete="name" required>
+        </div>
+        <p id="submit-status" class="status" role="status" hidden></p>
+        <nav class="actions" aria-label="Submission navigation">
+          <button id="finish-back" class="button secondary" type="button">Back to round 10</button>
+          <button id="send" class="button primary" type="submit">Submit answers</button>
+        </nav>
+      </form>
+    </section>
+
+    <section id="complete-view" class="complete-view" aria-labelledby="complete-title" hidden>
+      <div class="complete-mark" aria-hidden="true">✓</div>
+      <h2 id="complete-title" tabindex="-1">Answers sent</h2>
+      <p class="guidance">Thanks for listening and voting.</p>
+    </section>
+
+    <noscript><p class="status error">Turn on JavaScript to play the recordings and submit your answers.</p></noscript>
+  </main>
+
+  <template id="player-template">
+    <div class="player">
+      <span class="take-letter" aria-hidden="true"></span>
+      <button class="play-control" type="button" disabled><span class="play-icon" aria-hidden="true"></span></button>
+      <div class="position">
+        <input class="seek" type="range" min="0" max="1" step="0.01" value="0" disabled>
+        <span class="time" aria-hidden="true">–:––</span>
+      </div>
+      <button class="replay-control" type="button" disabled><span aria-hidden="true">↺</span></button>
+      <audio preload="metadata"></audio>
+    </div>
+  </template>
+</body>
+</html>

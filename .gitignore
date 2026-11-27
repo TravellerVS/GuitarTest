@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.clasp.json
+.clasprc.json
+.env
+.env.*
+*.mp3
+*.zip
+*.csv
+*.xlsx
+/private/
+/audio/
