@@ -385,21 +385,15 @@ button:disabled, .seek:disabled { cursor: default; opacity: .46; }
 .retry-clips { margin-bottom: 6px; }
 
 .complete-view {
-  padding: 55px 0 28px;
+  padding: 28px 0;
   text-align: center;
 }
 
-.complete-mark {
-  display: grid;
-  place-items: center;
-  margin: 0 auto 18px;
-  width: 48px;
-  height: 48px;
-  background: var(--accent);
-  color: var(--dark-ink);
-  border-radius: 50%;
-  font-size: 1.45rem;
-  font-weight: 750;
+.complete-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px auto 0;
 }
 
 @media (min-width: 580px) {
