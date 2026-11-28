@@ -1,6 +1,6 @@
 # Guitar Listening Test
 
-A static GitHub Pages questionnaire for ten blind A/B/C comparisons. Each of the five clean or distorted riffs appears twice, with the same takes under different letters on the repeat. Listeners can select one or two takes per round or choose a standalone response. They enter their name after voting. The site is tested in Chrome at a phone-sized viewport.
+A static GitHub Pages questionnaire for ten blind A/B/C comparisons. Each of the five clean or distorted riffs appears twice, with the same takes under different letters on the repeat. Listeners can select one or two takes per round or choose a standalone response. They enter their name after voting. The site is tested in mobile Chromium and iPhone WebKit.
 
 ## Prepare the audio
 
@@ -18,6 +18,10 @@ The importer preserves MP3 frames and removes file tags when present. Use the ex
 
 In Google Forms, use a separate, single-section ballot receiver with required paragraph fields named Submission ID, Name, and Round 01 through Round 10. Link it to a private Google Sheet via **Responses**. Publish the form for anyone with the link, with email collection, sign-in limits, and respondent summaries disabled. The questionnaire is the link to share with listeners.
 
-Set `formAction` in `config.js` to the form's responder URL with `/viewform` changed to `/formResponse`. Use the corresponding `entry.<number>` fields from the form's prefilled link and keep the rounds in order. Enter the GitHub release download base in `audioBase`. A release used by a published test should keep its audio/letter mapping.
+Set `formAction` in `config.js` to the form's responder URL with `/viewform` changed to `/formResponse`. Use the corresponding `entry.<number>` fields from the form's prefilled link and keep the rounds in order. The deployed page reads the clips under `./audio/`. Keep a published release's audio/letter mapping stable.
 
-GitHub Pages publishes from the root of `main`; push changes there and check the Pages deployment. No Google Cloud or Apps Script setup is required. The browser submits to Google Forms and can report that answers were sent. View saved responses in the private Google Sheet. Retries keep the same submission ID. The private **Processed test responses** tab shows one ballot per ID. **Decoded responses** shows the actual tunings and compares the votes for each repeated riff. Matching tuning choices, including identical pairs of tunings, and two **All sound the same** answers count as matches. A pair with an **Other** answer is marked for review. **Website responses** contains the earlier test results.
+## Publish
+
+Set the GitHub Pages source to GitHub Actions. On pushes to `main`, the workflow packages the site with the anonymous MP3s from `processed-audio-v2` and the thank-you image from `site-media-v1`. GitHub Pages serves those files at `audio/` and `media/`. For local preview, download the release assets into those directories and serve the checkout over HTTP.
+
+No Google Cloud or Apps Script setup is required. The browser submits to Google Forms and can report that answers were sent. View saved responses in the private Google Sheet. Retries keep the same submission ID. The private **Processed test responses** tab shows one ballot per ID. **Decoded responses** shows the actual tunings and compares the votes for each repeated riff. Matching tuning choices, including identical pairs of tunings, and two **All sound the same** answers count as matches. A pair with an **Other** answer is marked for review. **Website responses** contains the earlier test results.

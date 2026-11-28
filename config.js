@@ -1,5 +1,5 @@
 window.GUITAR_TEST_CONFIG = {
-  "audioBase": "https://github.com/TravellerVS/GuitarTest/releases/download/processed-audio-v2/",
+  "audioBase": "./audio/",
   "formAction": "https://docs.google.com/forms/d/e/1FAIpQLSevCzoq7rumvjkmkKNC0K_eSs8EtIM6l87OogAbTrTStXOYKA/formResponse",
   "fields": {
     "submissionId": "entry.1173125238",

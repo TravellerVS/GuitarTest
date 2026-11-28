@@ -12,3 +12,5 @@ node_modules/
 *.xlsx
 /private/
 /audio/
+/media/
+/_site/
