@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#181a1d">
+  <title data-i18n="pageTitle">Rezultati testa slušanja gitare</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell result-page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="result-brand-title" data-i18n="siteTitle">Test slušanja gitare</span>
+      </div>
+      <div class="language-switch" role="group" aria-label="Jezik" data-i18n-label="languageSelector">
+        <button type="button" data-language="hr" lang="hr" aria-label="Hrvatski" aria-pressed="true">HR</button>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <header class="panel-header">
+      <h1 class="result-title" data-i18n="results">Rezultati testa</h1>
+      <p class="guidance result-summary" data-i18n="summary">Mauro je najčešće birao D u kvartama, a Marko obitelj E standarda. U preliminarnom zbroju ova dva odgovora vodi obitelj E standarda (8,83/20). Odabiri su se podudarali u 5 od 10 usporedbi ponovljenih rifova.</p>
+    </header>
+
+    <p class="result-scroll-hint" data-i18n="scrollHint">Pomakni tablicu u stranu za sve stupce.</p>
+    <div class="result-table-scroll" role="region" tabindex="0" aria-label="Tablica rezultata" data-i18n-label="resultsTable">
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th scope="col">
+              <button class="result-column" type="button" aria-describedby="name-help" aria-expanded="false">
+                <span data-i18n="name">Ime</span><span class="result-help-icon" aria-hidden="true">?</span>
+              </button>
+            </th>
+            <th scope="col">
+              <button class="result-column" type="button" aria-describedby="consistency-help" aria-expanded="false">
+                <span data-i18n="consistency">Dosljednost</span><span class="result-help-icon" aria-hidden="true">?</span>
+              </button>
+            </th>
+            <th scope="col">
+              <button class="result-column" type="button" aria-describedby="d-fourths-help" aria-expanded="false">
+                <span data-i18n="dFourths">D u kvartama</span><span class="result-help-icon" aria-hidden="true">?</span>
+              </button>
+            </th>
+            <th scope="col">
+              <button class="result-column" type="button" aria-describedby="d-standard-help" aria-expanded="false">
+                <span data-i18n="dStandard">D standard</span><span class="result-help-icon" aria-hidden="true">?</span>
+              </button>
+            </th>
+            <th scope="col">
+              <button class="result-column" type="button" aria-describedby="e-standard-help" aria-expanded="false">
+                <span data-i18n="eStandard">Obitelj E standarda</span><span class="result-help-icon" aria-hidden="true">?</span>
+              </button>
+            </th>
+            <th scope="col">
+              <button class="result-column" type="button" aria-describedby="all-same-help" aria-expanded="false">
+                <span data-i18n="allSame">Sve zvuči jednako</span><span class="result-help-icon" aria-hidden="true">?</span>
+              </button>
+            </th>
+            <th scope="col">
+              <button class="result-column" type="button" aria-describedby="other-help" aria-expanded="false">
+                <span data-i18n="other">Drugo</span><span class="result-help-icon" aria-hidden="true">?</span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Mauro</th><td>3/5</td><td data-score-sixths="25" data-maximum="10">4,17/10</td><td data-score-sixths="22" data-maximum="10">3,67/10</td><td data-score-sixths="13" data-maximum="10">2,17/10</td><td>2/10</td><td>0/10</td></tr>
+          <tr><th scope="row">Marko</th><td>2/5</td><td data-score-sixths="10" data-maximum="10">1,67/10</td><td data-score-sixths="10" data-maximum="10">1,67/10</td><td data-score-sixths="40" data-maximum="10">6,67/10</td><td>2/10</td><td>0/10</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row" data-i18n="sum">Ukupno</th><td>5/10</td><td data-score-sixths="35" data-maximum="20">5,83/20</td><td data-score-sixths="32" data-maximum="20">5,33/20</td><td data-score-sixths="53" data-maximum="20">8,83/20</td><td>4/20</td><td>0/20</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="result-tooltip" id="name-help" role="tooltip" data-i18n="nameHelp" hidden>Ime koje je slušatelj upisao pri slanju odgovora.</div>
+    <div class="result-tooltip" id="consistency-help" role="tooltip" data-i18n="consistencyHelp" hidden>Broj rifova u kojima se odabir slušatelja podudarao pri oba slušanja. Svaki je slušatelj pet rifova čuo dvaput.</div>
+    <div class="result-tooltip" id="d-fourths-help" role="tooltip" data-i18n="dFourthsHelp" hidden>Bodovi za štim D u kvartama. Broj iza kose crte označava ukupan broj krugova.</div>
+    <div class="result-tooltip" id="d-standard-help" role="tooltip" data-i18n="dStandardHelp" hidden>Bodovi za štim D standard. Broj iza kose crte označava ukupan broj krugova.</div>
+    <div class="result-tooltip" id="e-standard-help" role="tooltip" data-i18n="eStandardHelp" hidden>Bodovi za obitelj E standarda, koja uključuje Drop D korišten za Mastodonov rif.</div>
+
+    <div class="result-tooltip" id="all-same-help" role="tooltip" data-i18n="allSameHelp" hidden>Broj krugova u kojima je slušatelj označio da sve tri snimke zvuče jednako. Svaki takav odgovor daje trećinu boda svakom štimu.</div>
+    <div class="result-tooltip" id="other-help" role="tooltip" data-i18n="otherHelp" hidden>U koliko je krugova slušatelj odabrao „Drugo” i dodao pisano obrazloženje.</div>
+
+    <p class="result-method" data-i18n="scoring">Jedan odabir donosi bod tom štimu, a dva odabira po pola boda. Odgovor „Sve zvuči jednako” daje trećinu boda svakom štimu. Odgovor „Drugo” ne donosi bodove. Bodovi su zaokruženi na dvije decimale.</p>
+
+    <section class="result-comments" aria-labelledby="result-comments-title">
+      <h2 id="result-comments-title" data-i18n="otherResponses">Odgovori pod „Drugo”</h2>
+      <p class="guidance" data-i18n="noOtherResponses">U ova dva odgovora nema pisanih obrazloženja.</p>
+    </section>
+
+    <a class="button secondary result-back" href="../" data-i18n="back">Natrag na test</a>
+  </main>
+</body>
+</html>

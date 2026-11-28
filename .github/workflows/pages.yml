@@ -44,11 +44,16 @@ jobs:
           site = Path("_site")
           site.mkdir()
 
-          for name in (".nojekyll", "index.html", "app.js", "config.js", "styles.css", "favicon.svg"):
+          for name in (
+              ".nojekyll", "index.html", "app.js", "config.js", "styles.css", "favicon.svg",
+              "result/index.html", "result/styles.css", "result/app.js",
+          ):
               source = Path(name)
               if not source.is_file() or source.is_symlink():
                   raise SystemExit(f"Expected a regular site file: {name}")
-              shutil.copyfile(source, site / name)
+              destination = site / name
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, destination)
 
           def copy_release(tag, expected_names, destination):
               metadata_url = f"repos/{repository}/releases/tags/{tag}"
